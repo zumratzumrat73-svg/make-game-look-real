@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make your game look real: a free skill by Kamoliddin Shokirov</title>
+<meta name="description" content="Free skill that turns a flat 3D game into a realistic one, layer by layer. Works with three.js, with guides for Unity, Unreal and Godot. MIT license.">
+<meta name="author" content="Kamoliddin Shokirov"><link rel="canonical" href="https://zumratzumrat73-svg.github.io/make-game-look-real/">
+<meta property="og:title" content="Make your game look real"><meta property="og:description" content="A free skill that turns a flat 3D game into a realistic one, layer by layer."><meta property="og:type" content="website"><meta property="og:url" content="https://zumratzumrat73-svg.github.io/make-game-look-real/"><meta property="og:image" content="https://zumratzumrat73-svg.github.io/make-game-look-real/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d93a22' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M8 6h8v5H8zM16 11h8v5h-8zM8 16h8v5H8zM16 21h8v5h-8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;900&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d93a22;--ink:#15181b;--tar:#23272b;--paper:#fff;--sky:#8fc4ea;--line:#d7dade;--soft:#f1f3f4}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,50px)}p{margin:0 0 1em}a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%}
+.in{max-width:1200px;margin:auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;font:700 22px/1.1 "Saira Condensed","Arial Narrow",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff}
+.btn:hover{background:#b92d18}.btn.alt{background:var(--ink)}.btn.alt:hover{background:#000}.btn.wh{background:#fff;color:var(--ink)}.btn.wh:hover{background:#ffe9e4}
+:focus-visible{outline:3px solid #1467c8;outline-offset:3px}
+pre{background:var(--ink);color:#eef1f3;padding:18px 20px;overflow-x:auto;font:15px/1.55 ui-monospace,Menlo,Consolas,monospace}code{font:.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}pre code{font-size:1em;overflow-wrap:normal}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#cmp{position:relative;height:min(62vh,640px);min-height:320px;background:var(--sky);overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}#cmp .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+#cmp i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff}
+#cmp i::after{content:"";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M20 17l-9 9 9 9M32 17l9 9-9 9' fill='none' stroke='%2315181b' stroke-width='5'/%3E%3C/svg%3E")}
+#cmp span{position:absolute;bottom:18px;font:900 26px/1 "Saira Condensed",sans-serif;background:#fff;padding:9px 14px}#cmp .l{left:20px}#cmp .r{right:20px;background:var(--red);color:#fff}
+#cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}#cmp:focus-within{outline:4px solid #1467c8;outline-offset:-4px}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;gap:24px 60px;padding-block:44px 56px;align-items:end}.intro h1{font-size:clamp(46px,7.4vw,86px);line-height:.94}
+.intro p{font-size:19px;max-width:44ch}.acts{display:flex;flex-wrap:wrap;gap:12px}.intro .fine{font-size:15px;margin:14px 0 0}
+@media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr);padding-block:30px 44px}#cmp{height:46vh}#cmp span{font-size:20px}}
+</style></head><body>
+<header id="cmp"><img src="img/w5.jpg" alt="The finished game: a glossy red racing car with reflections, soft shadows, haze and speed blur"><img class="top" src="img/w0.jpg" alt="The same frame of the game with flat colours, no reflections and no shadows"><i></i><span class="l">Before</span><span class="r">After</span><input id="rng" type="range" min="0" max="100" value="50" aria-label="Compare before and after"></header>
+<main>
+<div class="in intro"><h1>Make your game look real</h1><div><p>A free skill that takes a flat, cheap-looking 3D game and makes it realistic, one layer at a time. The picture above is one frame of a real game. Drag it.</p><div class="acts"><a class="btn" href="make-game-look-real.skill" download>Download the skill</a><a class="btn alt" href="#guide">Read the guide</a></div><p class="fine">Free, MIT license, by Kamoliddin Shokirov. Not using Claude? Get the <a href="make-game-look-real.zip" download>.zip</a>.</p></div></div>
+<style>
+.lay{background:var(--tar);color:#fff;padding-block:64px}.lay .in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px 40px}.lay h2{grid-column:1/-1}
+#shot{width:100%;aspect-ratio:16/9;object-fit:cover}#st{display:grid;align-content:start}#st button{display:block;width:100%;text-align:start;background:none;color:#fff;border:0;border-bottom:1px solid #ffffff38;padding:11px 0;cursor:pointer;font:700 24px/1.15 "Saira Condensed",sans-serif}
+#st button u{display:block;height:8px;background:#ffffff2b;text-decoration:none;margin-top:8px}#st button u b{display:block;height:100%;background:#fff}#st button:hover{color:#ffb4a6}#st [aria-pressed=true]{color:#ff8a73}#st [aria-pressed=true] u b{background:#f0533a}
+#st small{float:inline-end;font:600 16px/1.6 Saira,sans-serif}.lay p{grid-column:1/-1;max-width:76ch;margin:0;color:#e3e7ea}
+@media(max-width:800px){.lay .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="lay"><div class="in"><h2>Materials changed the picture most</h2><img id="shot" src="img/w0.jpg" alt=""><div id="st"></div><p>Tap a layer to add it and everything before it. The numbers show how much each layer changed the picture on average, from 0 to 255 for every pixel. They come from one frame of one game, rendered with all 32 on and off combinations, so use them as a guide to what to fix first.</p></div></section>
+<style>
+.how{padding-block:68px}.how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:30px}.how h3{font-size:30px;margin-bottom:10px}.how ol{padding-inline-start:1.3em;margin:0}.how li{margin-bottom:.45em}
+.ask{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--soft);padding:20px 24px}.ask q{flex:1 1 320px;font-size:20px;font-weight:600}
+@media(max-width:800px){.how .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how in"><h2>How to use it</h2><div class="g">
+<div><h3>With Claude</h3><ol><li>Download the skill.</li><li>Open <a href="https://claude.ai/plugins">claude.ai/plugins</a>, click <b>Add</b>, then <b>Upload plugin</b>.</li><li>Choose <code>make-game-look-real.skill</code>.</li><li>Share your game's code and ask Claude to improve how it looks.</li></ol></div>
+<div><h3>With another AI</h3><ol><li>Download the .zip and open it.</li><li>Give your AI the file <code>SKILL.md</code>.</li><li>If your game uses three.js, add <code>realism.js</code> too.</li></ol></div>
+<div><h3>On your own</h3><ol><li>Follow the guide below, in order.</li><li>For three.js, copy <a href="skill/scripts/realism.js">realism.js</a> into your project.</li><li>For Unity, Unreal or Godot, use the <a href="skill/references/engines.md">settings list</a>.</li></ol></div></div>
+<div class="ask"><q id="ask">My 3D game looks flat and cheap. Use the make-game-look-real skill to make it look realistic, and show me before and after.</q><button class="btn alt" id="copy">Copy this prompt</button></div></section>
+<style>
+.guide{border-top:8px solid var(--ink);padding-block:60px 40px}.gg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px 56px;margin-top:30px}.gg nav{position:sticky;top:20px;align-self:start;display:grid}.gg nav a{padding:9px 0;text-decoration:none;border-bottom:1px solid var(--line);font-weight:600;font-size:16px}.gg nav a:hover{color:var(--red)}
+article{max-width:780px}article>p:first-child{font-size:20px}article h3{font-size:36px;margin:54px 0 16px}article h4{font-size:26px;margin:32px 0 10px}article li{margin-bottom:.5em}article ul,article ol{padding-inline-start:1.3em}
+.scroll{overflow-x:auto;margin-block:20px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:start;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{border-bottom:3px solid var(--ink)}
+@media(max-width:800px){.gg{grid-template-columns:minmax(0,1fr)}.gg nav{position:static}.gg nav a{min-height:44px}}
+</style>
+<section class="guide in" id="guide"><h2>The full guide</h2><div class="gg"><nav aria-label="Guide sections"><a href="#how-to-work">How to work</a><a href="#what-is-wrong-checklist">What is wrong? Checklist</a><a href="#the-layers-in-order">The layers, in order</a><a href="#in-three-js">In three.js</a><a href="#in-unity-unreal-or-godot">In Unity, Unreal or Godot</a><a href="#speed">Speed</a><a href="#rules">Rules</a></nav><article><p>A game looks cheap when light, surfaces and camera are wrong, not when it has too few polygons. Fix those three first. New models come last.</p>
+<p>This order comes from a real project: Late Brake Racer, a phone racing game written in JavaScript and three.js. It went from flat colours to realistic without buying a single asset. We rendered one frame with every on/off combination of the five layers and measured how much each changed the picture (average difference per pixel, on a scale of 0 to 255):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Average change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real materials and sky reflections</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Camera effects (glow, speed blur, contact shade)</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Textures with bumps</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Sky and haze</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Shadows</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>It is one frame of one game, so use it as a guide to order. Shadows score low because they cover few pixels, but without them objects look like they float. Never skip them.</p>
+<h3 id="how-to-work">How to work</h3>
+<ol>
+<li><strong>Take the "before" picture.</strong> Pick one camera spot that shows the main object, the ground, something far away and the sky. Save it. Use the same spot and the same moment for every later picture.</li>
+<li><strong>Say what is wrong.</strong> Look at the picture and name the problems with the checklist below. Tell the person the top three in plain words.</li>
+<li><strong>Check the target.</strong> Ask or find out the engine, the slowest device it must run on, and the frame rate now. Work out the time budget: 60 fps is 16.6 ms a frame, 30 fps is 33 ms.</li>
+<li><strong>Add one layer at a time, in the order below.</strong> After each layer take the picture again, look at it, and measure the frame time. Keep a switch for each layer.</li>
+<li><strong>Build quality levels.</strong> Low, Medium and High, chosen by device, and lower it by itself if the game runs slowly.</li>
+<li><strong>Show the proof.</strong> Finish with before and after side by side, the frame time for both, and what you changed.</li>
+</ol>
+<p>Look at the pictures yourself. Never say it looks better without comparing them.</p>
+<h3 id="what-is-wrong-checklist">What is wrong? Checklist</h3>
+<ul>
+<li>Every surface is equally dull: no reflections, so no real materials.</li>
+<li>Shiny things look grey or black: nothing to reflect, so the sky was never baked into a reflection map.</li>
+<li>Things float: no shadows, or no contact shade under them.</li>
+<li>Washed out and shadowless: ambient light too strong, sun too weak.</li>
+<li>Bright areas clip to flat white: no tone mapping.</li>
+<li>Far mountains as crisp as the car: no haze.</li>
+<li>Ground looks like plastic or wallpaper: no bump map, or an obvious repeat.</li>
+<li>Textures swim or blur at a distance: no anisotropic filtering or mipmaps.</li>
+<li>Fast but feels slow: no speed blur, field of view too narrow.</li>
+<li>Colours look like toys: saturation too high. Real surfaces are duller than you think.</li>
+</ul>
+<h3 id="the-layers-in-order">The layers, in order</h3>
+<h4>1. Colour and light</h4>
+<ul>
+<li>ACES (or AgX) tone mapping, exposure about 1.1, sRGB output. Mark colour textures as sRGB, but never bump, roughness or metal maps.</li>
+<li>One warm sun, strong: <code>#ffe4c0</code> at intensity 4.4. One weak cool fill from the sky: <code>#bcd8ea</code> over <code>#8a7a58</code> at 0.5. Remove plain ambient light.</li>
+<li>Put the sun low and to the side, about 35 to 45 degrees up. Light from straight above looks flat.</li>
+</ul>
+<h4>2. Real materials and reflections (the biggest step)</h4>
+<ul>
+<li>Replace every flat material (Lambert, Phong, Unlit) with a physically based one.</li>
+<li>Bake the sky into a reflection map (PMREM in three.js, a reflection probe elsewhere) and let everything use it.</li>
+<li>Starting values:</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Roughness</th>
+<th>Metal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Car paint</td>
+<td>0.32</td>
+<td>0.25</td>
+<td>clear coat 1, coat roughness 0.06</td>
+</tr>
+<tr>
+<td>Tyre, rubber</td>
+<td>0.8</td>
+<td>0</td>
+<td>nearly black, never pure black</td>
+</tr>
+<tr>
+<td>Asphalt</td>
+<td>0.93</td>
+<td>0</td>
+<td>reflections at half strength</td>
+</tr>
+<tr>
+<td>Bare metal</td>
+<td>0.3</td>
+<td>0.9</td>
+<td></td>
+</tr>
+<tr>
+<td>Carbon fibre</td>
+<td>0.42</td>
+<td>0.3</td>
+<td>clear coat 0.6</td>
+</tr>
+<tr>
+<td>Glass, visor</td>
+<td>0.06</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Painted kerb</td>
+<td>0.62</td>
+<td>0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Base colours stay between about 5% and 85% brightness.</li>
+</ul>
+<h4>3. Textures with bumps</h4>
+<ul>
+<li>Each large surface needs three matching maps: colour, normal (bumps) and roughness. A normal map without a roughness map still looks like plastic.</li>
+<li>Break up the repeat: add a second, very large and soft light-and-dark texture on top.</li>
+<li>Add wear where it would really happen: rubber on the racing line, cracks, patches, stains, worn paint on kerbs.</li>
+<li>Anisotropic filtering 4 to 8 on the ground.</li>
+<li>Textures can be painted in code, so there is nothing to license. <code>asphalt()</code> in <a href="skill/scripts/realism.js"><code>scripts/realism.js</code></a> shows how.</li>
+</ul>
+<h4>4. Shadows</h4>
+<ul>
+<li>One soft shadow map from the sun, packed tightly around the player: 45 m each way at 2048 is much sharper than 500 m at 4096.</li>
+<li>Move the shadow box in whole shadow pixels, or the edges shimmer.</li>
+<li>Bias about -0.0006 and normal bias 0.035, to avoid stripes and gaps.</li>
+<li>Under far objects, use a soft dark blob picture instead of a real shadow.</li>
+</ul>
+<h4>5. Sky and haze</h4>
+<ul>
+<li>A gradient sky, brighter near the horizon and warmer near the sun, with soft clouds.</li>
+<li>Fog in exactly the horizon's colour. If the two differ, the edge of the world shows.</li>
+<li>Layer the distance: trees, hills, then mountains, each paler than the last.</li>
+</ul>
+<h4>6. Camera</h4>
+<ul>
+<li>Draw to an HDR target first, then add: glow only on things brighter than white, soft contact shade, a light vignette (dark corners), and 5 to 10% more saturation at most.</li>
+<li>Speed blur grows with speed, points away from where the car is heading, and leaves the player's car sharp.</li>
+<li>Let the camera breathe: a little lag, slight shake at speed, field of view a few degrees wider when fast.</li>
+<li>If a player notices an effect, it is too strong. Halve it.</li>
+</ul>
+<h4>7. Life and detail (only now)</h4>
+<ul>
+<li>Small moving things: spinning wheels, waving flags, a crowd, dust, sparks, tyre smoke.</li>
+<li>Dirt and imperfection. Nothing real is perfectly clean or straight.</li>
+<li>Then improve the models, starting with whatever is closest to the camera.</li>
+</ul>
+<h3 id="in-three-js">In three.js</h3>
+<p><a href="skill/scripts/realism.js"><code>scripts/realism.js</code></a> does layers 1 to 6 for an existing scene. It needs three.js r160 or later (tested on r180) and nothing else.</p>
+<pre><code class="language-js">import { makeRealistic } from './realism.js';
+const look = makeRealistic(THREE, { renderer, scene, camera, sun });
+// each frame, instead of renderer.render(scene, camera):
+look.render({ focus: car.position, speed: carSpeed / topSpeed });
+// on resize:
+look.resize(width, height, Math.min(devicePixelRatio, 2));
+</code></pre>
+<ul>
+<li>It picks materials by name, so name meshes or materials first: body, tyre, glass, metal, carbon, road, grass. Set <code>material.userData.keep = true</code> to leave one alone.</li>
+<li><code>layers: { materials, shadows, air, camera }</code> turns parts off for comparison.</li>
+<li><code>quality: 0, 1 or 2</code> for weak, middle and strong devices.</li>
+<li>Road UVs should repeat about once every 3 metres.</li>
+<li>It is a starting point. Read it, then adjust it to the game, and check custom shaders by hand, because it skips them.</li>
+</ul>
+<h3 id="in-unity-unreal-or-godot">In Unity, Unreal or Godot</h3>
+<p>The same layers and numbers apply. Read <a href="skill/references/engines.md"><code>references/engines.md</code></a> for where each setting is.</p>
+<h3 id="speed">Speed</h3>
+<ul>
+<li>Measure on the real phone, not on the computer.</li>
+<li>First to cut, in this order: resolution scale (0.8 is hard to notice), glow size, contact shade samples, shadow size, multisampling.</li>
+<li>Draw repeated things (trees, crowd, barriers) in one call with instancing, and merge objects that never move.</li>
+<li>Medium for phones: 1024 shadows, 5 blur steps, no contact shade. Low: flat materials with stronger fill light, no shadows, no effects.</li>
+</ul>
+<h3 id="rules">Rules</h3>
+<ul>
+<li>Only use assets the person made or has a licence for, and keep a credits list. No real team names, logos or car designs.</li>
+<li>Don't change how the game plays while improving how it looks.</li>
+<li>Say honestly what is still weak in the final picture.</li>
+</ul></article></div></section>
+<style>
+.get{background:var(--red);color:#fff;padding-block:64px}.get .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between}.get p{margin:12px 0 0;max-width:52ch}
+footer{background:var(--ink);color:#e9ecee;padding-block:54px}footer .in{display:grid;grid-template-columns:1fr 1.4fr;gap:34px 60px}footer h2{font-size:32px;margin-bottom:12px}footer summary{cursor:pointer;font-weight:600;min-height:44px}footer pre{background:#00000059;white-space:pre-wrap;font-size:14px}
+@media(max-width:800px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="get"><div class="in"><div><h2>Take it and build something</h2><p>One small file with the guide, a tested three.js script and the settings list for other engines.</p></div><div class="acts"><a class="btn wh" href="make-game-look-real.skill" download>Download the skill</a><a class="btn alt" href="https://github.com/zumratzumrat73-svg/make-game-look-real">See the code on GitHub</a></div></div></section>
+</main>
+<footer><div class="in"><div><h2>Kamoliddin Shokirov</h2><p>I'm building Late Brake Racer Pro, a formula racing game for Android phones. This skill is what I learned from it.</p><p><a href="https://www.instagram.com/kamolcreates/">Follow @kamolcreates on Instagram</a></p></div><div><h2>License</h2><p>© 2026 Kamoliddin Shokirov. The skill and this website are free to use, change and share under the MIT license, as long as you keep the copyright notice.</p><details><summary>Read the full license</summary><pre>MIT License
+
+Copyright (c) 2026 Kamoliddin Shokirov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></div></div></footer>
+<script>{
+const $=i=>document.getElementById(i),c=$('cmp');$('rng').oninput=e=>c.style.setProperty('--x',e.target.value+'%');
+const L=[['Flat colours',0],['Textures with bumps',8],['Real materials',21],['Shadows',2],['Sky and haze',5],['Camera effects',13]];
+$('st').innerHTML=L.map(([n,v],i)=>`<button data-i="${i}" aria-pressed="false">${i?`<small>${v}</small>`:''}${n}<u><b style="width:${v/21*100}%"></b></u></button>`).join('');
+const show=i=>{$('shot').src=`img/w${i}.jpg`;$('shot').alt=i?'The game with '+L.slice(1,i+1).map(q=>q[0].toLowerCase()).join(', '):'The game with flat colours only';[...$('st').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+$('st').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(2);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ask').textContent);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('ask'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected, now copy it'}setTimeout(()=>$('copy').textContent='Copy this prompt',2200)};
+addEventListener('load',()=>L.forEach((_,i)=>{new Image().src=`img/w${i}.jpg`}));
+}</script></body></html>
